@@ -1,0 +1,61 @@
+{
+    "id": ": VM-001",
+    "nombre":"Expendedora Planta baja",
+    "ubicacion": "Edificio C , Planta baja",
+    "Estado": true,
+    "ultimaActualizacion": "2026-11-26T13:02:00Z",
+
+    "pago": {
+
+      "metodosPago":[
+        {
+          "efectivo":{
+            "habilitado": true,
+            "monedasAceptadas": [0.05, 0.10, 0.20, 0.50, 1.00 , 2.00],
+            "billetesAceptadas": [5,10,20]
+          }
+        },
+        {
+          "tarjeta":{
+            "habilitado": true
+          }
+        },
+        {
+          "contactless":{
+            "habilitado": true
+          }
+        }
+
+      ]
+    },
+    "inventario":[
+      {
+        "producto":{
+          "codigo": "P-101",
+          "nombre": "Agua mineral 500 ml",
+          "categoria": "bebidas",
+          "precio": 1.20,
+          "StockActual": 12,
+          "StockMaximo": 20
+        },
+        "producto":{
+          "codigo": "P-102",
+          "nombre": "Coca cola 330 ml",
+          "categoria": "bebidas",
+          "precio": 1.80,
+          "StockActual": 3,
+          "StockMaximo": 15
+        },
+        "producto":{
+          "codigo": "P-103",
+          "nombre": "barrita de chocolate",
+          "categoria": "snacks",
+          "precio": 1.50,
+          "StockActual": 0,
+          "StockMaximo": 25
+        }
+      }
+    ]
+  }
+
+

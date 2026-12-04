@@ -1,4 +1,16 @@
 # Esto es un comentario
 
-app_name: Ejemplo1
-version: 1.0
+services:
+  - type: web
+    name: apis2627
+    runtime : node
+    repo : https://github.com/Mikel443/apis2627
+    rootDir: Ejemplo1
+
+    buildCommand: npm install
+    startCommand: npm start
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+

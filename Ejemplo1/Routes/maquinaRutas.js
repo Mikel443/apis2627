@@ -58,13 +58,18 @@ function f_nuevoProducto(req, res) {
 }
 
 router.patch("/pagos/:modoPago", f_modificarHabilitado)
+
 function f_modificarHabilitado(req, res) {
 
     let modificarPago = req.params.modoPago;
     let habilitadoS = req.body.habilitado;
-    console.log(modificarPago + ": " + habilitado);
 
-    maquina.pagos.metodosPago[modificarPago].habilitado = habilitadoS;
+    console.log(modificarPago + ": " + habilitadoS);
+
+    let metodo = maquina.pago.metodosPago.find(p => p[modificarPago]);
+
+    metodo[modificarPago].habilitado = habilitadoS;
+
     res.status(200).json({"mensaje": "Pago modificado"});
 }
 

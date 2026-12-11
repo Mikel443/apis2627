@@ -22,7 +22,7 @@
         },
         {
           "contactless":{
-            "habilitado": true
+            "habilitado": false
           }
         }
 

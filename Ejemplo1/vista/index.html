@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Máquina</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", init);
+        async function init() {
+
+            const nombre = await obtenerNombre();
+            mostrarNombre(nombre.nombre)
+
+            const metodos = await obtenerMetodosPago();
+            mostrarMetodosPago(metodos);
+        }
+        async function obtenerNombre() {
+            const response = await fetch(
+                "https://apis2627-poxj.onrender.com/maquina/nombre"
+            );
+
+
+
+            return await response.json();
+        }
+
+        function mostrarNombre(nombre) {
+            //llegar al elemento donde queremos mostrar
+
+            //escribir mediante innerHTML/innerTEXT
+            document.getElementById("nombre").innerHTML = nombre;
+        }
+
+        async function obtenerMetodosPago() {
+
+            const response = await fetch(
+                "https://apis2627-poxj.onrender.com/maquina/metodosPago"
+            );
+            return await response.json();
+        }
+
+        function mostrarMetodosPago(metodos) {
+            console.log(metodos);
+            if(!metodos.efectivo){
+                console.log("Efectivo no habilitado");
+            }else{
+                let monedas = metodos.efectivo.monedasAceptadas;
+                let billetes = metodos.efectivo.billetesAceptadas;
+
+                console.log(monedas);
+                console.log(billetes);
+            }
+        }
+
+    </script>
+</head>
+<body>
+<h3 id="nombre"></h3>
+<div id="metodosPago"></div>
+<div id="productos"></div>
+</body>
+</html>

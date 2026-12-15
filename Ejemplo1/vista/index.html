@@ -39,16 +39,48 @@
         }
 
         function mostrarMetodosPago(metodos) {
-            console.log(metodos);
-            if(!metodos.efectivo){
-                console.log("Efectivo no habilitado");
-            }else{
-                let monedas = metodos.efectivo.monedasAceptadas;
-                let billetes = metodos.efectivo.billetesAceptadas;
 
-                console.log(monedas);
-                console.log(billetes);
-            }
+            console.log(metodos);
+
+            metodos.metodosPago.forEach(metodo => {
+
+                if (metodo.efectivo) {
+
+                    if (metodo.efectivo.habilitado) {
+
+                        let monedas = metodo.efectivo.monedasAceptadas;
+                        let billetes = metodo.efectivo.billetesAceptadas;
+
+                        let listaMonedas = "<ul>";
+
+                        monedas.forEach(moneda => {
+                            listaMonedas += "<li>" + moneda + "€</li>";
+                        });
+
+                        listaMonedas += "</ul>";
+
+                        let listaBilletes = "<ul>";
+
+                        billetes.forEach(billete => {
+                            listaBilletes += "<li>" + billete + "€</li>";
+                        });
+
+                        listaBilletes += "</ul>";
+
+                        document.getElementById("metodosPago").innerHTML +=
+                            "<h2>Efectivo habilitado</h2>" +
+                            "<h3>Monedas</h3>" + listaMonedas +
+                            "<h3>Billetes</h3>" + listaBilletes;
+
+                    } else {
+
+                        document.getElementById("metodosPago").innerHTML +=
+                            "<h3>Efectivo no habilitado</h3>";
+
+                    }
+                }
+
+            });
         }
 
     </script>

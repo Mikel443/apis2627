@@ -1,32 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Máquina</title>
+
     <script>
         document.addEventListener("DOMContentLoaded", init);
+
         async function init() {
 
             const nombre = await obtenerNombre();
-            mostrarNombre(nombre.nombre)
+            mostrarNombre(nombre.nombre);
 
             const metodos = await obtenerMetodosPago();
             mostrarMetodosPago(metodos);
         }
+
         async function obtenerNombre() {
             const response = await fetch(
                 "https://apis2627-poxj.onrender.com/maquina/nombre"
             );
 
-
-
             return await response.json();
         }
 
         function mostrarNombre(nombre) {
-            //llegar al elemento donde queremos mostrar
-
-            //escribir mediante innerHTML/innerTEXT
             document.getElementById("nombre").innerHTML = nombre;
         }
 
@@ -35,6 +34,7 @@
             const response = await fetch(
                 "https://apis2627-poxj.onrender.com/maquina/metodosPago"
             );
+
             return await response.json();
         }
 
@@ -42,42 +42,73 @@
 
             console.log(metodos);
 
+            const contenedor = document.getElementById("metodosPago");
+            contenedor.innerHTML = "";
+
+            // Comprobar que existen los métodos de pago
+            if (!metodos || !metodos.metodosPago) {
+                console.error("No se han recibido métodos de pago");
+                return;
+            }
+
             metodos.metodosPago.forEach(metodo => {
 
-                if (metodo.efectivo) {
+                // EFECTIVO
+                if (metodo.efectivo && metodo.efectivo.habilitado) {
 
-                    if (metodo.efectivo.habilitado) {
+                    let monedas = metodo.efectivo.monedasAceptadas;
+                    let billetes = metodo.efectivo.billetesAceptadas;
 
-                        let monedas = metodo.efectivo.monedasAceptadas;
-                        let billetes = metodo.efectivo.billetesAceptadas;
+                    let listaMonedas = "<ul>";
 
-                        let listaMonedas = "<ul>";
+                    monedas.forEach(moneda => {
+                        listaMonedas += "<li>" + moneda + "€</li>";
+                    });
 
-                        monedas.forEach(moneda => {
-                            listaMonedas += "<li>" + moneda + "€</li>";
-                        });
+                    listaMonedas += "</ul>";
 
-                        listaMonedas += "</ul>";
+                    let listaBilletes = "<ul>";
 
-                        let listaBilletes = "<ul>";
+                    billetes.forEach(billete => {
+                        listaBilletes += "<li>" + billete + "€</li>";
+                    });
 
-                        billetes.forEach(billete => {
-                            listaBilletes += "<li>" + billete + "€</li>";
-                        });
+                    listaBilletes += "</ul>";
 
-                        listaBilletes += "</ul>";
+                    contenedor.innerHTML +=
+                        "<h2>Efectivo habilitado</h2>" +
+                        "<h3>Monedas</h3>" + listaMonedas +
+                        "<h3>Billetes</h3>" + listaBilletes;
 
-                        document.getElementById("metodosPago").innerHTML +=
-                            "<h2>Efectivo habilitado</h2>" +
-                            "<h3>Monedas</h3>" + listaMonedas +
-                            "<h3>Billetes</h3>" + listaBilletes;
+                    document.getElementById("efectivo").checked = true;
 
-                    } else {
+                } else {
 
-                        document.getElementById("metodosPago").innerHTML +=
-                            "<h3>Efectivo no habilitado</h3>";
+                    contenedor.innerHTML += "<h3>Efectivo no habilitado</h3>";
 
-                    }
+                    document.getElementById("efectivo").checked = false;
+                }
+
+                // TARJETA
+                if (metodo.tarjeta) {
+
+                    document.getElementById("tarjeta").checked =
+                        metodo.tarjeta.habilitado;
+
+                } else {
+
+                    document.getElementById("tarjeta").checked = false;
+                }
+
+                // CONTACTLESS
+                if (metodo.contactless) {
+
+                    document.getElementById("contactless").checked =
+                        metodo.contactless.habilitado;
+
+                } else {
+
+                    document.getElementById("contactless").checked = false;
                 }
 
             });
@@ -85,9 +116,29 @@
 
     </script>
 </head>
+
 <body>
+
 <h3 id="nombre"></h3>
+
 <div id="metodosPago"></div>
+
 <div id="productos"></div>
+<br>
+
+<input type="checkbox" id="efectivo">
+<label for="efectivo">Efectivo</label>
+<br><br>
+
+<input type="checkbox" id="tarjeta">
+<label for="tarjeta">Tarjeta</label>
+<br><br>
+
+<input type="checkbox" id="contactless">
+<label for="contactless">Contactless</label>
+<br>
+
+<h2>Inventario de Productos</h2>
+
 </body>
 </html>

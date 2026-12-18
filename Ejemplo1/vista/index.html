@@ -13,6 +13,9 @@
 
             const metodos = await obtenerMetodosPago();
             mostrarMetodosPago(metodos);
+
+            const inventario = await ObtenerProductos();
+            mostrarProductos(inventario);
         }
         async function obtenerNombre() {
             const response = await fetch(
@@ -105,10 +108,26 @@
             return await response.json();
         }
 
-        async function mostrarProductos(inventario){
-                console.log(inventario);
+        async function mostrarProductos(inventario) {
+            console.log(inventario);
+            const contenedor = document.getElementById("productos");
+            contenedor.innerHTML = "";
 
+            inventario.inventario.forEach(inventarios => {
+
+                let codigo = inventarios.producto.codigo;
+                let nombre = inventarios.producto.nombre;
+                let categoria = inventarios.producto.categoria;
+                let precio = inventarios.producto.precio;
+                let stockActual = inventarios.producto.StockActual;
+                let stockMax = inventarios.producto.StockMaximo;
+
+
+
+            });
         }
+
+
 
 
     </script>
